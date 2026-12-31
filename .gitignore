@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.log
+.DS_Store
+.vercel
+
+# The raw Marzipano export. `npm run tour` turns it into public/panoramas, which is what the site uses
+360imgdataInteriorTour

@@ -1,0 +1,528 @@
+{
+  "levels": [
+    {
+      "tileSize": 256,
+      "size": 256,
+      "fallbackOnly": true
+    },
+    {
+      "tileSize": 512,
+      "size": 512
+    },
+    {
+      "tileSize": 512,
+      "size": 1024
+    },
+    {
+      "tileSize": 512,
+      "size": 2048
+    }
+  ],
+  "faceSize": 2000,
+  "homes": [
+    {
+      "id": "four-bedroom",
+      "name": "Four bedrooms",
+      "scenes": [
+        {
+          "id": "living-room",
+          "name": "Living Room",
+          "view": {
+            "yaw": 0.1486,
+            "pitch": 0.0063,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "balcony",
+              "yaw": 0.863,
+              "pitch": 0.1613
+            },
+            {
+              "to": "dining-room",
+              "yaw": 0.4357,
+              "pitch": 0.0061
+            },
+            {
+              "to": "family-lounge",
+              "yaw": -0.469,
+              "pitch": 0.1583
+            },
+            {
+              "to": "puja-room",
+              "yaw": -0.6061,
+              "pitch": -0.0038
+            }
+          ]
+        },
+        {
+          "id": "dining-room",
+          "name": "Dining Room",
+          "view": {
+            "yaw": -1.4091,
+            "pitch": -0.0526,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "living-room",
+              "yaw": -2.1655,
+              "pitch": 0.0937
+            },
+            {
+              "to": "balcony",
+              "yaw": 1.9765,
+              "pitch": 0.2473
+            },
+            {
+              "to": "family-lounge",
+              "yaw": -0.7131,
+              "pitch": 0.0462
+            },
+            {
+              "to": "staff-room",
+              "yaw": -1.4268,
+              "pitch": 0.0184
+            },
+            {
+              "to": "puja-room",
+              "yaw": -0.9022,
+              "pitch": 0.0392
+            }
+          ]
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "view": {
+            "yaw": -2.4002,
+            "pitch": 0.0131,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "dining-room",
+              "yaw": 0.7033,
+              "pitch": 0.2855
+            },
+            {
+              "to": "living-room",
+              "yaw": -0.4668,
+              "pitch": 0.0874
+            },
+            {
+              "to": "family-lounge",
+              "yaw": 0.6201,
+              "pitch": 0.0055
+            }
+          ]
+        },
+        {
+          "id": "family-lounge",
+          "name": "Family Lounge",
+          "view": {
+            "yaw": 0.524,
+            "pitch": 0.0445,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "puja-room",
+              "yaw": -2.0576,
+              "pitch": 0.2178
+            },
+            {
+              "to": "living-room",
+              "yaw": 2.9206,
+              "pitch": 0.0998
+            },
+            {
+              "to": "dining-room",
+              "yaw": 1.8921,
+              "pitch": 0.1182
+            },
+            {
+              "to": "staff-room",
+              "yaw": -2.7465,
+              "pitch": 0.1014
+            },
+            {
+              "to": "kitchen",
+              "yaw": -1.0185,
+              "pitch": 0.234
+            }
+          ]
+        },
+        {
+          "id": "puja-room",
+          "name": "Puja Room",
+          "view": {
+            "yaw": -0.0465,
+            "pitch": -0.0346,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "family-lounge",
+              "yaw": 2.9166,
+              "pitch": 0.136
+            },
+            {
+              "to": "dining-room",
+              "yaw": -2.9053,
+              "pitch": 0.0125
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "view": {
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 1.5708
+          },
+          "links": [
+            {
+              "to": "family-lounge",
+              "yaw": -2.6479,
+              "pitch": 0.311
+            },
+            {
+              "to": "primary-suite",
+              "yaw": 1.9656,
+              "pitch": 0.1587
+            }
+          ]
+        },
+        {
+          "id": "primary-suite",
+          "name": "Primary Suite",
+          "view": {
+            "yaw": 0.1705,
+            "pitch": 0.0148,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "suite-balcony",
+              "yaw": -0.2881,
+              "pitch": 0.1114
+            }
+          ]
+        },
+        {
+          "id": "suite-balcony",
+          "name": "Suite Balcony",
+          "view": {
+            "yaw": 1.3679,
+            "pitch": 0.0594,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "primary-suite",
+              "yaw": -0.0909,
+              "pitch": 0.1389
+            }
+          ]
+        },
+        {
+          "id": "second-suite",
+          "name": "Second Suite",
+          "view": {
+            "yaw": 0.3531,
+            "pitch": -0.0166,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "suite-bath",
+              "yaw": -2.3104,
+              "pitch": 0.3448
+            },
+            {
+              "to": "primary-suite",
+              "yaw": -2.9686,
+              "pitch": 0.0582
+            }
+          ]
+        },
+        {
+          "id": "suite-bath",
+          "name": "Suite Bath",
+          "view": {
+            "yaw": -0.8874,
+            "pitch": 0.0166,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "second-suite",
+              "yaw": 1.7228,
+              "pitch": 0.4153
+            }
+          ]
+        },
+        {
+          "id": "childrens-room",
+          "name": "Children’s Room",
+          "view": {
+            "yaw": 0.004,
+            "pitch": 0.0628,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "living-room",
+              "yaw": 2.6208,
+              "pitch": 0.151
+            }
+          ]
+        },
+        {
+          "id": "staff-room",
+          "name": "Staff Room",
+          "view": {
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 1.5708
+          },
+          "links": [
+            {
+              "to": "dining-room",
+              "yaw": 3.0076,
+              "pitch": 0.1508
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-bedroom",
+      "name": "Three bedrooms",
+      "scenes": [
+        {
+          "id": "foyer",
+          "name": "Foyer",
+          "view": {
+            "yaw": 0.0614,
+            "pitch": 0.0075,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "living-room",
+              "yaw": -0.0104,
+              "pitch": 0.2514
+            },
+            {
+              "to": "balcony",
+              "yaw": -0.3915,
+              "pitch": 0.0963
+            },
+            {
+              "to": "kitchen",
+              "yaw": -2.447,
+              "pitch": 0.2061
+            }
+          ]
+        },
+        {
+          "id": "living-room",
+          "name": "Living Room",
+          "view": {
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 1.5708
+          },
+          "links": [
+            {
+              "to": "balcony",
+              "yaw": 0.0064,
+              "pitch": 0.137
+            },
+            {
+              "to": "kitchen",
+              "yaw": -2.9473,
+              "pitch": 0.2832
+            },
+            {
+              "to": "foyer",
+              "yaw": 1.6707,
+              "pitch": 0.2141
+            },
+            {
+              "to": "guest-room",
+              "yaw": -1.933,
+              "pitch": 0.3528
+            },
+            {
+              "to": "childrens-room",
+              "yaw": -0.8383,
+              "pitch": 0.0459
+            },
+            {
+              "to": "primary-suite",
+              "yaw": -0.6398,
+              "pitch": -0.0088
+            },
+            {
+              "to": "powder-room",
+              "yaw": -1.6991,
+              "pitch": 0.1225
+            }
+          ]
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "view": {
+            "yaw": -2.2015,
+            "pitch": 0.0337,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "foyer",
+              "yaw": -0.56,
+              "pitch": 0.1248
+            },
+            {
+              "to": "living-room",
+              "yaw": 0.3178,
+              "pitch": 0.3675
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "view": {
+            "yaw": -0.1924,
+            "pitch": -0.0355,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "living-room",
+              "yaw": -1.4469,
+              "pitch": 0.3731
+            },
+            {
+              "to": "foyer",
+              "yaw": 0.1579,
+              "pitch": 0.2008
+            },
+            {
+              "to": "utility",
+              "yaw": 1.5803,
+              "pitch": 0.3084
+            }
+          ]
+        },
+        {
+          "id": "utility",
+          "name": "Utility",
+          "view": {
+            "yaw": 0.6733,
+            "pitch": -0.0036,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "kitchen",
+              "yaw": -2.935,
+              "pitch": 0.4807
+            }
+          ]
+        },
+        {
+          "id": "powder-room",
+          "name": "Powder Room",
+          "view": {
+            "yaw": 0.5772,
+            "pitch": -0.0206,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "living-room",
+              "yaw": 2.3064,
+              "pitch": 0.1057
+            }
+          ]
+        },
+        {
+          "id": "primary-suite",
+          "name": "Primary Suite",
+          "view": {
+            "yaw": -0.3249,
+            "pitch": 0.0007,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "primary-bath",
+              "yaw": -1.3504,
+              "pitch": 0.1112
+            },
+            {
+              "to": "living-room",
+              "yaw": -3.136,
+              "pitch": 0.1177
+            }
+          ]
+        },
+        {
+          "id": "primary-bath",
+          "name": "Primary Bath",
+          "view": {
+            "yaw": -0.9656,
+            "pitch": -0.038,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "primary-suite",
+              "yaw": 2.7398,
+              "pitch": 0.0944
+            }
+          ]
+        },
+        {
+          "id": "guest-room",
+          "name": "Guest Room",
+          "view": {
+            "yaw": 0.7236,
+            "pitch": -0.0055,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "living-room",
+              "yaw": -1.8223,
+              "pitch": 0.0554
+            }
+          ]
+        },
+        {
+          "id": "childrens-room",
+          "name": "Children’s Room",
+          "view": {
+            "yaw": -0.827,
+            "pitch": 0.048,
+            "fov": 1.3979
+          },
+          "links": [
+            {
+              "to": "living-room",
+              "yaw": -3.0639,
+              "pitch": 0.2604
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "br-residences",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scroll-driven real estate experience: one line drawn from blueprint to horizon.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "model": "node scripts/build-model.mjs",
+    "blueprint": "node scripts/draw-blueprint.mjs",
+    "textures": "node scripts/generate-textures.mjs",
+    "tour": "node scripts/prepare-tour.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "marzipano": "^0.10.2",
+    "next": "^16.5.3",
+    "polygon-clipping": "^0.15.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}

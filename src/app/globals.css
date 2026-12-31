@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* The scene leaves room beside the words on wide screens and below them on
+   tall ones. The camera makes the same choice at the same shape (three/Rig.jsx). */
+@custom-variant beside (@media (min-aspect-ratio: 11/10));
+@custom-variant stacked (@media not all and (min-aspect-ratio: 11/10));
+/* Room for a side panel as well, or not */
+@custom-variant roomy (@media (min-width: 64rem) and (min-height: 32.01rem) and (min-aspect-ratio: 11/10));
+@custom-variant compact (@media not all and (min-width: 64rem) and (min-height: 32.01rem) and (min-aspect-ratio: 11/10));
+/* A phone on its side, or any window as low as that */
+@custom-variant squat (@media (max-height: 32rem) and (min-aspect-ratio: 11/10));
+/* A phone held upright, with the bars of its browser taking their share */
+@custom-variant short (@media (max-height: 44rem) and (max-aspect-ratio: 109/100));
+/* A laptop with not much height left to the page */
+@custom-variant low (@media (max-height: 40rem) and (min-width: 64rem));
+/* A pointer that can hover: the drawn scrollbar and cursor are for these only */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
+@theme {
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-mist: #f5f2ee;
+  --color-dune: #e9e0d4;
+  --color-dune-deep: #dccfbe;
+  --color-burgundy: #2b000c;
+  --color-burgundy-lift: #45111f;
+  --color-coal: #0c0507;
+  --color-gold: #f0a93c;
+  --color-gold-deep: #754a0a;
+
+  --font-sans: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-marcellus), "Times New Roman", serif;
+
+  --text-colossal: clamp(2.35rem, 11.4vw, 14.5rem);
+  --text-headline: clamp(2.35rem, 5.4vw, 6.25rem);
+  --text-title: clamp(1.75rem, 3.1vw, 3.5rem);
+  --text-lead: clamp(1.05rem, 1.35vw, 1.5rem);
+  --text-label: 0.72rem;
+
+  --shadow-glow: 0 8px 30px rgb(240 169 60 / 0.28);
+
+  --ease-vida: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-swift: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --spacing-gutter: clamp(1.15rem, 3.4vw, 4rem);
+
+  --animate-wheel: wheel 2s var(--ease-vida) infinite;
+  --animate-swipe: swipe 2s var(--ease-vida) infinite;
+  --animate-beckon: beckon 2s var(--ease-vida) infinite;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+  }
+}
+
+/* A hotspot's ring spreads, its line rises */
+@keyframes ripple {
+  from {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  70%, to {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* The gestures of the scroll cue (components/story/ScrollCue.jsx) */
+@keyframes wheel {
+  from {
+    transform: translateY(-1px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+  90%, to {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+@keyframes swipe {
+  from {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+  90%, to {
+    transform: translateY(-7px);
+    opacity: 0;
+  }
+}
+@keyframes beckon {
+  from, 80%, to {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  /*
+   * Ink follows what is behind it. Only the parts over the scene carry a tone
+   * that changes, never the page itself: that would restyle every letter on it.
+   */
+  :root,
+  [data-tone="dark"] {
+    --ink: var(--color-burgundy);
+    --paper: var(--color-mist); /* what is written on the ink */
+    --hair: rgb(43 0 12 / 0.2);
+    --accent: var(--color-gold-deep);
+  }
+  [data-tone="light"] {
+    --ink: var(--color-mist);
+    --paper: var(--color-burgundy);
+    --hair: rgb(245 242 238 / 0.24);
+    --accent: var(--color-gold);
+  }
+
+  html {
+    color-scheme: light;
+    overflow-anchor: none; /* lib/scroll.js keeps one's place when the window changes */
+    background: var(--color-dune-deep);
+    color: var(--color-burgundy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    overflow-x: clip;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  /* The tip of the gold line. A real cursor image, so the system moves it (components/Cursor.jsx) */
+  @variant mouse {
+    html {
+      cursor: url("/cursor.svg") 16 16, url("/cursor.png") 16 16, auto;
+      scrollbar-width: none; /* the ruler takes its place (components/Ruler.jsx) */
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+    a, button:not(:disabled), label:has(input[type="radio"]), .cursor-open {
+      cursor: url("/cursor-open.svg") 16 16, url("/cursor-open.png") 16 16, pointer;
+    }
+    [data-cursor="bare"] {
+      cursor: url("/cursor-open.svg") 16 16, url("/cursor-open.png") 16 16, ns-resize;
+    }
+  }
+  [data-lenis-prevent] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold) transparent;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-burgundy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .label {
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+  /* Descenders and flares survive the mask that lines rise from */
+  .rise-mask {
+    overflow: clip;
+    overflow-clip-margin: 0.08em;
+  }
+  /* A thin link that stands alone gets a larger area for a finger, without moving anything */
+  .reach {
+    position: relative;
+    @media (pointer: coarse) {
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -0.75rem;
+      }
+    }
+  }
+  /* Out of sight, the scroll cue costs nothing */
+  .cue[inert] * {
+    animation-play-state: paused;
+  }
+  .scene-ui {
+    transition: opacity 0.45s var(--ease-vida);
+  }
+  :root[data-leaving] .scene-ui {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important; /* even a short one makes GSAP misread where to animate to */
+  }
+}
